@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sequal</title>
+  <meta name="description" content="متجر Sequal للتسوق الإلكتروني - أفضل المنتجات بأفضل الأسعار">
+  <meta name="keyword" content="متجر, تسوق, منتجات, الكتروني, Sequal">
+  <meta name="author" content="ali alhasany">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg" href="logo.svg">
+</head>
+<body>
+
+  <!-- شريط التنقل -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        
+        <img width="25" src="logo.svg" alt="logo">
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="القائمة">
+        <img src="icons/more-vert-svgrepo-com.svg" alt="قائمة" class="icon-svg">
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-active">الرئيسية</a></li>
+        <li><a href="shop.html">المتجر</a></li>
+        <li><a href="product-detail.html">المنتجات</a></li>
+        <li><a href="#contact">اتصل بنا</a></li>
+        <li><a href="admin.html" id="adminLink" style="display:none;">لوحة التحكم</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="cart-btn" id="cartBtn" aria-label="سلة التسوق">
+          <img src="icons/add-to-cart-svgrepo-com.svg" alt="سلة" class="icon-svg">
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <div class="controls-wrapper">
+          <a href="login.html" class="login-btn" title="تسجيل الدخول">
+            <img src="icons/ar-symbol-svgrepo-com.svg" alt="AR" class="icon-svg">
+          </a>
+          <a href="#" class="settings-btn" title="الإعدادات">
+            <img src="icons/ios-settings-svgrepo-com.svg" alt="إعدادات" class="icon-svg">
+          </a>
+          <input type="checkbox" id="theme-toggle" class="theme-toggle">
+          <label for="theme-toggle" class="theme-toggle-label">
+            <span class="icon sun-icon">☀️</span>
+            <img src="icons/half-moon-svgrepo-com.svg" alt="مظلم" class="icon-svg moon-svg">
+          </label>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- القسم الرئيسي (Hero) -->
+  <section class="hero">
+    <div class="hero-stickers" id="heroStickers"></div>
+    <div class="hero-content animate-on-load">
+      <h1>ولا كأنه <span class="highlight">عراقي</span></h1>
+      <p>اكتشف أحدث المنتجات والعروض الحصرية في متجر Sequal. تجربة تسوق فريدة تنتظرك.</p>
+      <div class="hero-buttons">
+        <a href="shop.html" class="btn btn-primary pulse-anim">تسوق الآن</a>
+        <a href="product-detail.html" class="btn btn-secondary">عرض المنتجات</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم الأقسام -->
+  <section class="section categories-section">
+    <div class="container">
+      <h2 class="section-title">أقسام <span class="highlight">المتجر</span></h2>
+      <div class="categories-grid">
+        <a href="shop.html?cat=electronics" class="category-card">
+          <div class="category-icon"><img src="icons/4k-display-svgrepo-com.svg" alt="إلكترونيات" class="icon-svg-lg"></div>
+          <h3>إلكترونيات</h3>
+          <p>أحدث الأجهزة والإكسسوارات</p>
+        </a>
+        <a href="shop.html?cat=fashion" class="category-card">
+          <div class="category-icon"><img src="icons/verified-user-svgrepo-com.svg" alt="أزياء" class="icon-svg-lg"></div>
+          <h3>أزياء</h3>
+          <p>أحدث صيحات الموضة</p>
+        </a>
+        <a href="shop.html?cat=home" class="category-card">
+          <div class="category-icon"><img src="icons/website-home-page-svgrepo-com.svg" alt="منزل" class="icon-svg-lg"></div>
+          <h3>منزل</h3>
+          <p>أثاث وديكور منزلي</p>
+        </a>
+        <a href="shop.html?cat=sports" class="category-card">
+          <div class="category-icon"><img src="icons/1st-medal-svgrepo-com.svg" alt="رياضة" class="icon-svg-lg"></div>
+          <h3>رياضة</h3>
+          <p>معدات وأدوات رياضية</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم المنتجات المميزة -->
+  <section class="section featured-section">
+    <div class="container">
+      <h2 class="section-title">منتجات <span class="highlight">مميزة</span></h2>
+      <div class="products-grid" id="featuredProducts"></div>
+      <div class="center-btn">
+        <a href="shop.html" class="btn btn-primary">عرض الكل</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم الميزات -->
+  <section class="section features-section">
+    <div class="container">
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon"><img src="icons/verified-protection-svgrepo-com.svg" alt="شحن مجاني" class="icon-svg-lg"></div>
+          <h3>شحن مجاني</h3>
+          <p>لجميع الطلبات فوق 100 دولار</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><img src="icons/credit-card-svgrepo-com.svg" alt="دفع آمن" class="icon-svg-lg"></div>
+          <h3>دفع آمن</h3>
+          <p>مشفر بالكامل لحماية بياناتك</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><img src="icons/redo-svgrepo-com.svg" alt="إرجاع مجاني" class="icon-svg-lg"></div>
+          <h3>إرجاع مجاني</h3>
+          <p>خلال 30 يوم من الاستلام</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><img src="icons/phone-svgrepo-com.svg" alt="دعم 24/7" class="icon-svg-lg"></div>
+          <h3>دعم 24/7</h3>
+          <p>فريق دعم جاهز على مدار الساعة</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم الاتصال -->
+  <section id="contact" class="section contact-section">
+    <div class="container">
+      <h2 class="section-title">اتصل <span class="highlight">بنا</span></h2>
+      <div class="contact-content">
+        <form class="contact-form" id="contactForm">
+          <input type="text" placeholder="الاسم" required>
+          <input type="email" placeholder="البريد الإلكتروني" required>
+          <textarea placeholder="رسالتك" rows="5" required></textarea>
+          <button type="submit" class="btn btn-primary">إرسال</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- التذييل -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4><big><b>s</b></big><small><b>equal</b></small></h4>
+          <p>متجرك الموثوق لأفضل المنتجات الإلكترونية والعصرية.</p>
+        </div>
+        <div class="footer-col">
+          <h4>روابط سريعة</h4>
+          <ul>
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="shop.html">المتجر</a></li>
+            <li><a href="product-detail.html">المنتجات</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>تواصل معنا</h4>
+          <ul>
+            <li><img src="icons/chat-bubble-svgrepo-com.svg" alt="بريد" class="icon-svg-sm"> info@sequal.com</li>
+            <li><img src="icons/phone-svgrepo-com.svg" alt="هاتف" class="icon-svg-sm"> +123 456 789</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Sequal. جميع الحقوق محفوظة.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- نافذة السلة المنبثقة -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>سلة التسوق</h3>
+      <button class="cart-close" id="cartClose">
+        <img src="icons/delete-circled-outline-svgrepo-com.svg" alt="إغلاق" class="icon-svg">
+      </button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <p><img src="icons/dollar-svgrepo-com.svg" alt="المجموع" class="icon-svg-sm"> المجموع: <span id="cartTotal">0</span></p>
+      <button class="btn btn-primary" id="checkoutBtn">
+        <img src="icons/verified-badge-svgrepo-com.svg" alt="شراء" class="icon-svg-sm"> إتمام الشراء
+      </button>
+    </div>
+  </div>
+
+  <script src="chat-widget.js"></script>
+  <script src="script.js"></script>
+  <script>
+    fetch('/api/me').then(r => r.json()).then(d => {
+      if (d.user && ['owner','admin'].includes(d.user.role)) {
+        document.getElementById('adminLink').style.display = '';
+      }
+    }).catch(() => {});
+
+    fetch('/api/stickers/website').then(r => r.json()).then(stickers => {
+      const container = document.getElementById('heroStickers');
+      if (!container || stickers.length === 0) return;
+      const positions = [
+        { top: '5%', left: '3%', size: 60, delay: 0 },
+        { top: '15%', right: '5%', size: 50, delay: 0.5 },
+        { bottom: '10%', left: '8%', size: 45, delay: 1 },
+        { bottom: '20%', right: '3%', size: 55, delay: 1.5 }
+      ];
+      stickers.slice(0, 4).forEach((s, i) => {
+        const pos = positions[i];
+        const img = document.createElement('img');
+        img.src = s.url;
+        img.style.cssText = 'position:absolute;width:' + pos.size + 'px;height:' + pos.size + 'px;object-fit:contain;pointer-events:none;animation:floatAnim 3s ease-in-out ' + pos.delay + 's infinite;opacity:0.6;z-index:0;mix-blend-mode:multiply;';
+        Object.keys(pos).forEach(k => { if (k !== 'size' && k !== 'delay') img.style[k] = pos[k]; });
+        container.appendChild(img);
+      });
+    }).catch(() => {});
+  </script>
+  <style>
+    .hero { position: relative; overflow: hidden; }
+    .hero-stickers { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+    .hero-content { position: relative; z-index: 1; }
+    @keyframes floatAnim {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(5deg); }
+    }
+  </style>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل الدخول - Sequal</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg" href="logo.svg">
+  <style>
+    .login-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--hero-bg);
+      padding: 20px;
+    }
+    .login-card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 50px 40px;
+      text-align: center;
+      box-shadow: var(--shadow-hover);
+      border: 1px solid var(--border-color);
+      max-width: 420px;
+      width: 100%;
+    }
+    .login-card .nav-logo {
+      justify-content: center;
+      margin-bottom: 15px;
+    }
+    .login-card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+    .login-card p {
+      color: var(--text-secondary);
+      margin-bottom: 30px;
+    }
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      text-align: right;
+    }
+    .login-form label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .login-form input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid var(--border-color);
+      border-radius: 12px;
+      background: var(--card-bg);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: all 0.3s ease;
+      box-sizing: border-box;
+    }
+    .login-form input:focus {
+      outline: none;
+      border-color: var(--accent-color);
+      box-shadow: 0 0 0 3px rgba(79,110,247,0.15);
+    }
+    .login-btn-submit {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent-color);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.35s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      margin-top: 5px;
+    }
+    .login-btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(79,110,247,0.45);
+    }
+    .login-btn-submit:active {
+      transform: scale(0.97);
+    }
+    .login-error {
+      color: #e74c3c;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-page">
+    <div class="login-card animate-on-load">
+      <div class="nav-logo">
+        <big><b>s</b></big><small><b>equal</b></small>
+        <img width="25" src="logo.svg" alt="logo">
+      </div>
+      <h2>تسجيل الدخول</h2>
+      <p>أدخل اسم المستخدم وكلمة المرور</p>
+      <form class="login-form" id="loginForm">
+        <div>
+          <label>اسم المستخدم</label>
+          <input type="text" id="username" placeholder="أدخل اسم المستخدم" required autocomplete="username">
+        </div>
+        <div>
+          <label>كلمة المرور</label>
+          <input type="password" id="password" placeholder="أدخل كلمة المرور" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="login-btn-submit">تسجيل الدخول</button>
+        <div id="loginError" class="login-error">اسم المستخدم أو كلمة المرور غير صحيحة</div>
+      </form>
+    </div>
+  </div>
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      try {
+        const res = await fetch('/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        if (res.ok) {
+          window.location.href = '/admin.html';
+        } else {
+          document.getElementById('loginError').style.display = 'block';
+        }
+      } catch {
+        document.getElementById('loginError').style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>
